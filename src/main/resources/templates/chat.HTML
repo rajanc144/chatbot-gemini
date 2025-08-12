@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gemini Chat</title>
+    <link rel="stylesheet" th:href="@{/style.css}" />
+</head>
+<body>
+<div class="container">
+    <h1>Ask to Gemini Bot 🤖</h1>
+
+    <form th:action="@{/gemini}" method="post">
+        <input type="text" name="prompt" placeholder="Type your question..." required />
+        <button type="submit">Ask</button>
+    </form>
+
+    <div class="response" th:if="${response}">
+        <h3>Gemini Says:</h3>
+        <p th:text="${response}"></p>
+    </div>
+</div>
+</body>
+</html>
